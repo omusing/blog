@@ -1,12 +1,12 @@
 # blog
 
-Source for my personal blog at <https://omusing.io>.
+Source for my personal blog at <https://www.omusing.net>.
 
-Markdown posts, rendered by [Jekyll](https://jekyllrb.com) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme, hosted on Cloudflare Pages.
+Markdown posts, rendered by [Jekyll](https://jekyllrb.com) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme, built by GitHub Actions and served by Cloudflare.
 
 ## Writing
 
-Add a file named `_posts/YYYY-MM-DD-title.md` with front matter (`title`, `date`, `categories`, `tags`) and push to `main`.
+Add a file named `_posts/YYYY-MM-DD-title.md` with front matter (`title`, `date`, `categories`, `tags`) and push to `main`. It appears on <https://stg.omusing.net>.
 
 ## Local preview
 
@@ -32,14 +32,22 @@ bundle exec jekyll serve --drafts --livereload
 
 Changes to `_config.yml` need a server restart.
 
-## Deployment (Cloudflare Pages)
+## Deployment
 
-Cloudflare Pages builds the site from this repo on every push to `main`:
+GitHub Actions deploys two Cloudflare Workers. Their hostnames are declared in the wrangler files under `deploy/`.
 
-- Build command: `bundle exec jekyll build`
-- Output directory: `_site`
-- Environment variables: `JEKYLL_ENV=production`, `RUBY_VERSION=3.3.0`
-- Custom domain: `omusing.io` (add under the project's Custom domains tab)
+| Address | Content | Workflow | Runs on |
+| --- | --- | --- | --- |
+| `stg.omusing.net` | The blog (hidden from search engines, but public) | `deploy-stg.yml` | Every push to `main`, or manually |
+| `www.omusing.net` | Empty landing page from `deploy/www/public/` | `deploy-www.yml` | Changes under `deploy/www/` on `main`, or manually |
+
+`omusing.net` redirects to `www.omusing.net`.
+
+### One-time setup
+
+1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template, limited to your account and the `omusing.net` zone.
+2. In GitHub, under Settings, Secrets and variables, Actions, add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. In Cloudflare, under the zone's SSL/TLS, Edge Certificates, turn on **Always Use HTTPS**.
 
 ## Conventions
 

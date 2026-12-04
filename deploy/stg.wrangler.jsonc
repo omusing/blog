@@ -1,0 +1,13 @@
+// Staging: the Jekyll build, served at stg.omusing.net
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "omusing-stg",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "stg.omusing.net", "custom_domain": true }],
+  "assets": {
+    "directory": "../_site",
+    "not_found_handling": "404-page"
+  }
+}

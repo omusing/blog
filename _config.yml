@@ -30,7 +30,7 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://omusing.io"
+url: "https://www.omusing.net"
 
 github:
   username: omusing
@@ -224,6 +224,7 @@ exclude:
   - "*.gem"
   - "*.gemspec"
   - docs
+  - deploy
   - tools
   - serve.bat
   - README.md

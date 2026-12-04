@@ -1,0 +1,42 @@
+name: Deploy staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-stg
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build
+        run: bundle exec jekyll build --config _config.yml,deploy/_config.stg.yml
+        env:
+          JEKYLL_ENV: production
+
+      - name: Keep staging out of search engines
+        run: printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _site/_headers
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config deploy/stg.wrangler.jsonc
