@@ -225,6 +225,7 @@ exclude:
   - "*.gemspec"
   - docs
   - tools
+  - serve.bat
   - README.md
   - LICENSE
   - purgecss.js

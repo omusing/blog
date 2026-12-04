@@ -28,3 +28,26 @@
   a { color: #0b5d44; }
   code { color: #1f2d27; background-color: rgba(255, 255, 255, 0.45); }
 }
+
+/* Right-to-left blocks, e.g. Hebrew: <div dir="rtl" lang="he" markdown="1"> ... </div> */
+.content [dir='rtl'] {
+  text-align: right;
+
+  h2, h3 { text-align: right; }
+
+  /* move the quote bar to the right side */
+  blockquote {
+    border-left: 0;
+    border-right: 0.125rem solid var(--blockquote-border-color);
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+}
+
+/* ABC notation scores (abcjs): see assets/js/abc-scores.js */
+.abc-score {
+  max-width: 702px;
+  margin: 1.5rem auto;
+
+  svg { display: block; max-width: 100%; height: auto; }
+}

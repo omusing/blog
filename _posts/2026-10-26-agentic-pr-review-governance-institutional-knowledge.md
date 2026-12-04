@@ -13,7 +13,7 @@ image:
 mermaid: true
 ---
 
-In [the previous blog post]({% post_url 2026-10-19-agentic-pr-review-pipeline-architecture %}), I concluded four takeaways that help improve the scale and precision of PR tests:
+In [the previous blog post]({% post_url 2026-10-19-agentic-pr-review-pipeline-architecture %}), I drew four takeaways that help improve the scale and precision of PR tests:
 1. Shape the Diff
 2. Don't Throw the Kitchen Sink at the LLM
 3. Build a Catalog of Rules
@@ -128,7 +128,7 @@ Manual PR reviews are the place where you can spot the repo failing to define it
 
 <div class="takeaway" markdown="1">
 
-Can you think of turning personal knowledge to institutional knowledge? Consider:
+Can you think of turning personal knowledge into institutional knowledge? Consider:
 * Is there a library or custom code which you use for testing, which nobody else knows about?
 * Are there hidden assets in your repo which you know could be useful sometime in the future?
 * Is your code developed from specs? Are the specs up-to-date? Are they complete? Can they be used to evaluate code changes?

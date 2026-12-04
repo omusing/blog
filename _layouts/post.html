@@ -12,7 +12,8 @@ script_includes:
   Local override of the Chirpy post layout (jekyll-theme-chirpy 7.6.0):
   no author byline, the hero image alt text is not rendered as a caption,
   the meta row links to `canonical_url` when set (named by `canonical_site`),
-  and the front matter `subtitle` is shown under the title (the description is used for listings and SEO).
+  the front matter `subtitle` is shown under the title (the description is used for listings and SEO),
+  and `image.list_only: true` keeps the image off the post page.
 {% endcomment %}
 
 {% include lang.html %}
@@ -49,7 +50,7 @@ script_includes:
         </span>
       {% endif %}
 
-      {% if page.image %}
+      {% if page.image and page.image.list_only != true %}
         {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
         {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
         {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
@@ -164,3 +165,8 @@ script_includes:
   </div>
   <!-- div.post-tail-wrapper -->
 </article>
+
+{% if page.abc %}
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+  <script src="{{ '/assets/js/abc-scores.js' | relative_url }}"></script>
+{% endif %}

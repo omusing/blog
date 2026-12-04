@@ -1,13 +1,13 @@
 ---
 title: "Data Gone Wild: A Survival Guide to Event Taxonomy"
-date: 2026-09-27 12:00:00 +0000
+date: 2026-09-10 12:00:00 +0000
 categories: [User Tracking Analytics, Event Taxonomy]
 tags: [event-taxonomy, amplitude, analytics, data-governance]
 description: "How to track user behavior reliably at scale, and why treating the event taxonomy as a first-class engineering investment made it hold up."
 canonical_url: https://amplitude.com/community/how-i-amplitude-ofir-zwebner
 canonical_site: "Amplitude's How I Amplitude series"
 image:
-  path: /assets/img/posts/2026-09-27-data-gone-wild-event-taxonomy/hero.png
+  path: /assets/img/posts/2026-09-10-data-gone-wild-event-taxonomy/hero.png
   alt: 'Cartoon: a cheerful developer wheels a barrow of badly named events (click, Click, button_click_2, btnClk_FINAL, page_view_v3) toward a mountain of papers and dashboards, saying ''Track everything. We''ll make sense of it later.'' while a bearded colleague with a coffee mug looks on, unimpressed.'
 ---
 
@@ -29,6 +29,6 @@ What made the model hold up at this scale was treating the taxonomy as a first-c
 - BI tooling
 - The data warehouse processing pipeline
 
-The payoff comes downstream: high-fidelity data that powers democratization, clear product ownership over what gets tracked, meaningful BI usage, and rich context for agentic reports. These results are the testament that it works.
+The payoff comes downstream: high-fidelity data that powers democratization, clear product ownership over what gets tracked, meaningful BI usage, and rich context for agentic reports. These results are a testament that it works.
 
 **[Watch the talk and read the written walkthrough](https://amplitude.com/community/how-i-amplitude-ofir-zwebner)**, from Amplitude's How I Amplitude series.

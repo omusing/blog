@@ -10,10 +10,27 @@ Add a file named `_posts/YYYY-MM-DD-title.md` with front matter (`title`, `date`
 
 ## Local preview
 
+Install the gems once:
+
 ```sh
 bundle install
-bundle exec jekyll serve
 ```
+
+On Windows, double-click `serve.bat` in the root folder, or run it from a terminal:
+
+```powershell
+.\serve.bat
+```
+
+It serves the site with drafts and live reload at <http://127.0.0.1:4000>. Press `Ctrl+C` to stop. Extra arguments are passed to Jekyll, for example `.\serve.bat --port 4001`.
+
+On other systems:
+
+```sh
+bundle exec jekyll serve --drafts --livereload
+```
+
+Changes to `_config.yml` need a server restart.
 
 ## Deployment (Cloudflare Pages)
 
