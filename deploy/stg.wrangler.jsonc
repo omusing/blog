@@ -2,12 +2,17 @@
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
   "name": "omusing-stg",
+  "main": "stg/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "stg.omusing.net", "custom_domain": true }],
+  // Open https://stg.omusing.net/?validate=<STG_TOKEN> once per browser
+  "vars": { "STG_TOKEN": "amazing" },
   "assets": {
     "directory": "../_site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   }
 }

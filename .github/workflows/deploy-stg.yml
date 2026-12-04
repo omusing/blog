@@ -24,13 +24,9 @@ jobs:
           bundler-cache: true
 
       - name: Build
-        run: bundle exec jekyll build --config _config.yml,deploy/_config.stg.yml
+        run: bundle exec jekyll build --config _config.yml,deploy/_config.stg.yml --drafts --future --unpublished
         env:
           JEKYLL_ENV: production
-
-      - name: Keep staging out of search engines
-        run: |
-          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _site/_headers
 
       - uses: actions/setup-node@v7
         with:

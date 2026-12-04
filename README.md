@@ -6,7 +6,7 @@ Markdown posts, rendered by [Jekyll](https://jekyllrb.com) with the [Chirpy](htt
 
 ## Writing
 
-Add a file named `_posts/YYYY-MM-DD-title.md` with front matter (`title`, `date`, `categories`, `tags`) and push to `main`. It appears on <https://stg.omusing.net>.
+Add a file named `_posts/YYYY-MM-DD-title.md` with front matter (`title`, `date`, `categories`, `tags`) and push to `main`. It appears on <https://stg.omusing.net>. Drafts pushed to `main` appear there too.
 
 ## Local preview
 
@@ -38,7 +38,7 @@ GitHub Actions deploys two Cloudflare Workers. Their hostnames are declared in t
 
 | Address | Content | Workflow | Runs on |
 | --- | --- | --- | --- |
-| `stg.omusing.net` | The blog (hidden from search engines, but public) | `deploy-stg.yml` | Every push to `main`, or manually |
+| `stg.omusing.net` | The blog with drafts and future posts, behind a token | `deploy-stg.yml` | Every push to `main`, or manually |
 | `www.omusing.net` | Empty landing page from `deploy/www/public/` | `deploy-www.yml` | Changes under `deploy/www/` on `main`, or manually |
 
 `omusing.net` redirects to `www.omusing.net`.
@@ -49,10 +49,16 @@ GitHub Actions deploys two Cloudflare Workers. Their hostnames are declared in t
 2. In GitHub, under Settings, Secrets and variables, Actions, add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 3. In Cloudflare, under the zone's SSL/TLS, Edge Certificates, turn on **Always Use HTTPS**.
 
+### Staging access
+
+Open <https://stg.omusing.net/?validate=amazing> once. It stores a cookie that lasts 30 days. Without it, staging answers "Not found".
+
+The token is `STG_TOKEN` in `deploy/stg.wrangler.jsonc`. To change it, edit it there and push, which signs out every browser. This keeps casual visitors out, nothing more: the token is readable in the repo.
+
 ## Conventions
 
 - Published posts: `_posts/YYYY-MM-DD-slug.md`.
-- Work in progress: `_drafts/` (not built unless `--drafts` is passed). Start from `_drafts/_TEMPLATE.md`.
+- Work in progress: `_drafts/` (built on staging, and locally when `--drafts` is passed). Start from `_drafts/_TEMPLATE.md`.
 - Images: `assets/img/posts/<slug>/`.
 - Front matter: `title`, `subtitle` (shown under the title and in listings), `description` (the snippet in listings and SEO).
 - Ordering: newest first by front matter `date`. Include time and timezone offset so same-day posts sort reliably.
