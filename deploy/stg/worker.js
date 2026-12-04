@@ -15,27 +15,22 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    if (url.searchParams.has("validate")) {
-      const token = url.searchParams.get("validate");
-      if (!isValid(token, env.STG_TOKEN)) return refuse();
-      // Redirect to the same page so the token leaves the address bar
-      url.searchParams.delete("validate");
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: url.pathname + url.search,
-          "Set-Cookie": `${COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
-          "Cache-Control": "no-store",
-        },
-      });
-    }
-
-    if (!isValid(readCookie(request, COOKIE), env.STG_TOKEN)) return refuse();
+    // A valid ?validate= link is answered with the page itself, not a redirect,
+    // so tools that do not keep cookies can still read that one page
+    const link = url.searchParams.get("validate");
+    const token = link ?? readCookie(request, COOKIE);
+    if (!isValid(token, env.STG_TOKEN)) return refuse();
 
     const asset = await env.ASSETS.fetch(request);
     const response = new Response(asset.body, asset);
     response.headers.set("Cache-Control", "private, no-cache");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (link !== null) {
+      response.headers.append(
+        "Set-Cookie",
+        `${COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+      );
+    }
     return response;
   },
 };
